@@ -1,0 +1,87 @@
+
+{% extends "news/base.html" %}
+
+{% block content %}
+<div class="simple-form">
+    <h2 style="text-align: center;">Đăng ký nhận tin tức</h2>
+    
+    <div class="form-frame">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Đăng ký ngay</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.simple-form {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.form-frame {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 30px;
+    background: #f9f9f9;
+}
+/* CSS cho form.as_p */
+.form-frame form p {
+    margin-bottom: 20px;
+}
+
+.form-frame label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-frame input,
+.form-frame select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.form-frame input:focus,
+.form-frame select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* Error styling nếu có */
+.form-frame .errorlist {
+    color: #dc3545;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.form-frame .errorlist li {
+    list-style: none;
+}
+</style>
+{% endblock %}
+
